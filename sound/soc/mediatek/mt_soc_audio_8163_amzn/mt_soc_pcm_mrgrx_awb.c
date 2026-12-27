@@ -477,7 +477,8 @@ static int mtk_mrgrx_awb_pcm_copy(struct snd_pcm_substream *substream,
 		Set_Mem_CopySizeByStream(Soc_Aud_Digital_Block_MEM_AWB,
 			 substream, size_1);
 		if (DMA_Read_Ptr >= Awb_Block->u4BufferSize) {
-			pr_warn("AudDrv_MEMIF_Read 2, DMA_Read_Ptr out of bound\n");
+			if (DMA_Read_Ptr > Awb_Block->u4BufferSize)
+				pr_warn("AudDrv_MEMIF_Read 2, DMA_Read_Ptr out of bound\n");
 			DMA_Read_Ptr %= Awb_Block->u4BufferSize;
 		}
 		spin_unlock(&auddrv_AWBInCtl_lock);
