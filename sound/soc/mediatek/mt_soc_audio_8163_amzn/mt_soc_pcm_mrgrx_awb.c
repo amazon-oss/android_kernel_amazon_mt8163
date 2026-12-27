@@ -357,13 +357,13 @@ static int mtk_mrgrx_awb_pcm_copy(struct snd_pcm_substream *substream,
 
 	/* check which memif nned to be write */
 	pAWB_MEM_ConTrol = Mrgrx_AWB_Control_context;
-	Awb_Block = &(pAWB_MEM_ConTrol->rBlock);
-
 	if (pAWB_MEM_ConTrol == NULL) {
 		pr_warn("cannot find MEM control !!!!!!!\n");
 		msleep(50);
 		return 0;
 	}
+
+	Awb_Block = &(pAWB_MEM_ConTrol->rBlock);
 
 	if (Awb_Block->u4BufferSize <= 0) {
 		msleep(50);
@@ -477,7 +477,8 @@ static int mtk_mrgrx_awb_pcm_copy(struct snd_pcm_substream *substream,
 		Set_Mem_CopySizeByStream(Soc_Aud_Digital_Block_MEM_AWB,
 			 substream, size_1);
 		if (DMA_Read_Ptr >= Awb_Block->u4BufferSize) {
-			pr_warn("AudDrv_MEMIF_Read 2, DMA_Read_Ptr out of bound\n");
+			if (DMA_Read_Ptr > Awb_Block->u4BufferSize)
+				pr_warn("AudDrv_MEMIF_Read 2, DMA_Read_Ptr out of bound\n");
 			DMA_Read_Ptr %= Awb_Block->u4BufferSize;
 		}
 		spin_unlock(&auddrv_AWBInCtl_lock);
