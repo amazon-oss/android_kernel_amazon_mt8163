@@ -369,13 +369,13 @@ static int mtk_dl1_awb_pcm_copy(struct snd_pcm_substream *substream,
 
 	/* check which memif nned to be write */
 	pAWB_MEM_ConTrol = Dl1_AWB_Control_context;
-	Awb_Block = &(pAWB_MEM_ConTrol->rBlock);
-
 	if (pAWB_MEM_ConTrol == NULL) {
 		pr_err("cannot find MEM control !!!!!!!\n");
 		msleep(50);
 		return 0;
 	}
+
+	Awb_Block = &(pAWB_MEM_ConTrol->rBlock);
 
 	if (Awb_Block->u4BufferSize <= 0) {
 		msleep(50);
